@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Project Documentation | 2025 MLB D3 Dashboard</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .doc-container {
+      max-width: 920px;
+      margin: 0 auto;
+      background: #ffffff;
+      padding: 32px 40px;
+      border-radius: 10px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+      line-height: 1.65;
+    }
+    .doc-container h2 {
+      font-size: 1.25rem;
+      color: #0f172a;
+      margin-top: 28px;
+      margin-bottom: 10px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid #e2e8f0;
+    }
+    .doc-container h3 {
+      font-size: 1.05rem;
+      color: #1e293b;
+      margin-top: 18px;
+      margin-bottom: 8px;
+    }
+    .doc-container p, .doc-container li {
+      color: #334155;
+      margin-bottom: 10px;
+    }
+    .doc-container ul, .doc-container ol {
+      padding-left: 22px;
+      margin-bottom: 14px;
+    }
+    .doc-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 16px 0;
+      font-size: 0.92rem;
+    }
+    .doc-table th, .doc-table td {
+      text-align: left;
+      padding: 10px 12px;
+      border: 1px solid #e2e8f0;
+    }
+    .doc-table th {
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
+    .nav-btn {
+      display: inline-block;
+      padding: 8px 14px;
+      background-color: #2563eb;
+      color: #ffffff;
+      text-decoration: none;
+      border-radius: 6px;
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+    .nav-btn:hover {
+      background-color: #1d4ed8;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Project Documentation &amp; Design Process</h1>
+    <div id="controls">
+      <a href="index.html" class="nav-btn">&larr; Back to Live Dashboard</a>
+    </div>
+  </header>
+
+  <main class="doc-container">
+    <h2>Project Overview &amp; Research Questions</h2>
+    <h3>Main Research Question</h3>
+    <p>What offensive and pitching statistics were most strongly associated with team success during the 2025 MLB season?</p>
+
+    <h3>Supporting Questions</h3>
+    <ol>
+      <li>How does a team's run differential relate to its winning percentage?</li>
+      <li>Do teams that hit more home runs tend to score more runs?</li>
+      <li>How does a team's pitching ERA relate to its winning percentage?</li>
+      <li>Which teams performed better or worse than their statistics might suggest?</li>
+    </ol>
+
+    <h2>Dataset &amp; Preparation</h2>
+    <p>This dashboard uses <strong>2025 Major League Baseball regular-season team statistics</strong> from the Sean Lahman Baseball Database (<code>Teams.csv</code>, covering 3,614 team-season records from 1871–2025). Using <code>Teams.csv</code> provides a single unified source covering all 30 MLB franchises (15 American League, 15 National League) across their 162-game schedules.</p>
+
+    <table class="doc-table">
+      <thead>
+        <tr>
+          <th>Attribute</th>
+          <th>Field / Formula</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Team &amp; League</strong></td>
+          <td><code>name</code> / <code>teamID</code> / <code>lgID</code></td>
+          <td>Franchise name, 3-letter code, and league (AL or NL)</td>
+        </tr>
+        <tr>
+          <td><strong>Wins &amp; Losses</strong></td>
+          <td><code>W</code>, <code>L</code></td>
+          <td>Total regular-season wins and losses</td>
+        </tr>
+        <tr>
+          <td><strong>Winning Percentage</strong></td>
+          <td><code>W / (W + L)</code></td>
+          <td>Proportion of games won</td>
+        </tr>
+        <tr>
+          <td><strong>Runs Scored &amp; Allowed</strong></td>
+          <td><code>R</code>, <code>RA</code></td>
+          <td>Total runs scored and total runs allowed</td>
+        </tr>
+        <tr>
+          <td><strong>Run Differential</strong></td>
+          <td><code>R - RA</code></td>
+          <td>Net margin of runs scored minus runs allowed</td>
+        </tr>
+        <tr>
+          <td><strong>Home Runs</strong></td>
+          <td><code>HR</code></td>
+          <td>Total team home runs</td>
+        </tr>
+        <tr>
+          <td><strong>ERA</strong></td>
+          <td><code>ERA</code></td>
+          <td>Team Earned Run Average</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>Key Statistical Findings (2025 Season)</h2>
+    <ul>
+      <li><strong>Run Differential vs. Winning Percentage (r = +0.927):</strong> Run differential shows the strongest linear relationship with team success, confirming that the combined balance of scoring and run prevention drives regular-season wins far more reliably than any single batting metric.</li>
+      <li><strong>ERA vs. Winning Percentage (r = -0.775):</strong> Team pitching ERA displays a strong negative correlation with winning percentage—clubs that prevent runs win at significantly higher rates.</li>
+      <li><strong>Home Runs vs. Runs Scored (r = +0.716):</strong> Power hitting contributes strongly to overall run production, though teams still rely on on-base efficiency to convert power into runs.</li>
+      <li><strong>Home Runs vs. Winning Percentage (r = +0.393):</strong> Hitting home runs alone has only a weak-to-moderate direct correlation with winning games, reinforcing why a balanced run differential outperforms one-dimensional power.</li>
+    </ul>
+    <p><em>Note: Correlation demonstrates statistical association across the 2025 season rather than direct causation.</em></p>
+
+    <h2>Design Process &amp; Visualization Architecture</h2>
+    <ul>
+      <li><strong>10/29/26 – Concept &amp; Tool Transition:</strong> Built on prior exploratory analysis of the 2025 MLB season in Tableau, transitioning to a custom interactive web application built with D3.js (v7), HTML, CSS, and JavaScript.</li>
+      <li><strong>11/03/26 – Research Framing:</strong> Defined the central question (<em>What Makes a Winning MLB Team?</em>) and four supporting analytical questions.</li>
+      <li><strong>11/05/26 – Dataset Scoping:</strong> Narrowed the multi-decade Lahman <code>Teams.csv</code> schema down to the core 2025 team performance attributes needed for clean browser parsing.</li>
+      <li><strong>11/10/26 – Design Refinement (2 Scatterplots + 1 Ranked Bar Chart):</strong> Redesigned the third view (Team ERA) as a 30-team ranked bar chart sorted from lowest to highest ERA to introduce visual encoding variety and anchor rankings against a league-average ERA benchmark.</li>
+    </ul>
+
+    <h3>Visual Encodings &amp; Interactive Features</h3>
+    <ul>
+      <li><strong>Run Differential vs. Winning Percentage (Scatterplot):</strong> Maps Run Differential against Winning Percentage with <code>.500</code> and <code>0</code> reference lines plus a dynamic OLS linear regression trendline (R&sup2;).</li>
+      <li><strong>Home Runs vs. Runs Scored (Scatterplot):</strong> Maps Home Runs against Runs Scored with a fitted regression trendline to evaluate offensive production.</li>
+      <li><strong>Team ERA Ranking (Sorted Bar Chart):</strong> Orders all 30 teams from lowest to highest ERA with direct bar value labels and a dashed league-average ERA reference line.</li>
+      <li><strong>Coordinated Interactivity:</strong> Includes an AL/NL league filter (which recalculates trendlines and league-average benchmarks dynamically), click-to-highlight gold selection across all three charts, hover tooltips, and a reset button.</li>
+    </ul>
+  </main>
+</body>
+</html>
