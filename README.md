@@ -1,6 +1,6 @@
 # What Makes a Winning MLB Team? An Interactive Analysis of the 2025 Season
 
-**Live Interactive Dashboard:** https://your-username.github.io/mlb-2025-d3-dashboard/
+**Live Interactive Dashboard:** https://jmeier56.github.io/Jason---MLB---2025---D3---dashboard/
 
 ---
 
