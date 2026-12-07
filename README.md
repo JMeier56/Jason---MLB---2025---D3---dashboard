@@ -1,9 +1,16 @@
-# Design Process:
+# N328 Final Project by Jason Meier
 
-## 10/29/26
+**Live Interactive Dashboard:** https://jmeier56.github.io/Jason---MLB---2025---D3---dashboard/  
+**Project Documentation Page:** https://jmeier56.github.io/Jason---MLB---2025---D3---dashboard/documentation.html
+
+---
+
+## Design Process:
+
+### 10/29/26
 After reviewing the assignment instructions and rubric, I decided I can build a strong final project around Major League Baseball and the 2025 season. Since I've already been working with MLB statistics in Tableau, I have a good understanding of the data and the relationships between different statistics. That gives me an advantage because I can spend more time learning D3 rather than trying to understand an entirely new dataset. One important difference will be that my final project is built using D3 and JavaScript rather than Tableau. I'll be creating an interactive website that allows someone to explore the statistics themselves. I will be keeping my project manageable while making sure it meets all the requirements for full credit.
 
-## 11/3/26
+### 11/3/26
 **Project Title:** What Makes a Winning MLB Team? An Interactive Analysis of the 2025 Season
 
 **Main Research Question:**
@@ -15,8 +22,8 @@ What offensive and pitching statistics were most strongly associated with team s
 3. How does a team's pitching ERA relate to its winning percentage?
 4. Which teams performed better or worse than their statistics might suggest?
 
-## 11/5/26
-### Dataset
+### 11/5/26
+#### Dataset
 I am using the 2025 MLB team statistics from the Lahman Baseball Database, which I previously used in Tableau. I will create a smaller CSV file containing just the 9 attributes I need for this project (dataset that has about 5-10 attributes).
 
 | Attribute | Description |
@@ -31,10 +38,10 @@ I am using the 2025 MLB team statistics from the Lahman Baseball Database, which
 | Home Runs | Total home runs |
 | ERA | Team earned run average |
 
-### Visualization Design:
+#### Visualization Design:
 Rather than creating several unrelated charts, I would like to build an interactive MLB statistics dashboard. The dashboard will have three main visualizations that are interactive.
 
-### Hand Sketches
+#### Hand Sketches
 ![Hand Sketch 1](PNG1.png)
 
 ![Hand Sketch 2](PNG2.png)
@@ -71,8 +78,8 @@ Some additional considerations I will be looking into include:
 - League filter displaying if the team is in the National or American league
 - Reset button returning all charts to their original appearance
 
-## 11/10/26
-### Building the Project
+### 11/10/26
+#### Building the Project
 My plan is to divide the work into five stages:
 
 **Stage 1: Prepare the data**
