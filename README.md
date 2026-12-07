@@ -41,7 +41,7 @@ Exploratory correlation analysis across all 30 MLB teams during the 2025 season 
 * **Run Differential vs. Winning Percentage ($r = +0.927$):** Run differential shows by far the strongest linear relationship with team success, confirming that the combined balance of scoring and run prevention drives regular-season wins far more reliably than any single batting metric.
 * **ERA vs. Winning Percentage ($r = -0.775$):** Team pitching ERA displays a strong negative correlation with winning percentage—clubs that prevent runs consistently win at significantly higher rates.
 * **Home Runs vs. Runs Scored ($r = +0.716$):** Power hitting contributes strongly to overall run production, though teams still rely on on-base efficiency and situational hitting to convert power into runs.
-* **Home Runs vs. Winning Percentage ($r = +0.393$):** Hitters hitting home runs alone has only a weak-to-moderate direct correlation with winning games, reinforcing why a balanced run differential outperforms one-dimensional power.
+* **Home Runs vs. Winning Percentage ($r = +0.393$):** Hitting home runs alone has only a weak-to-moderate direct correlation with winning games, reinforcing why a balanced run differential outperforms one-dimensional power.
 
 *(Note: Correlation demonstrates statistical association across the 2025 season rather than direct causation, allowing users to explore both trend-following clubs and statistical outliers interactively.)*
 
@@ -60,7 +60,7 @@ Exploratory correlation analysis across all 30 MLB teams during the 2025 season 
 2. **Home Runs vs. Runs Scored (Scatterplot):** Maps `Home Runs` on the X-axis against `Runs Scored` on the Y-axis with a fitted regression trendline to evaluate how power translates into total offense.
 3. **Team ERA Ranking (Sorted Bar Chart):** Orders all 30 teams from lowest to highest ERA with direct bar value labels and a dashed league-average ERA reference line.
 4. **Coordinated Interactivity:**
-   * **League Filter (`ALL`, `AL`, `NL`):** Dynamically subsets all three charts and recalculates regression trendlines ($R^2$) and average ERA benchmarks.
-   * **Linked Team Highlighting:** Clicking any team dot or bar highlights that franchise in gold (`#f59e0b`) and dims other teams across all three visualizations simultaneously.
-   * **Hover Tooltips:** Displays full franchise name, league, win-loss record, winning percentage, run differential, runs scored/allowed, home runs, and ERA.
+   * **League Filter (`ALL`, `AL`, `NL`):** Dynamically subsets all three charts and recalculates regression trendlines ($R^2$) and average ERA benchmarks automatically.
+   * **Linked Team Highlighting:** Clicking any team point or bar highlights that franchise in gold (`#f59e0b`) and dims other teams across all three visualizations simultaneously.
+   * **Hover Tooltips:** Displays full franchise name, league, win-loss record, winning percentage, run differential, runs scored/allowed, home runs, and team ERA.
    * **Reset Selection:** Restores the full 30-team view and clears active team selections.
