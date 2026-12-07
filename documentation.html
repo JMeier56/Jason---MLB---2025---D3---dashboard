@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Design Process | 2025 MLB D3 Dashboard</title>
+  <title>N328 Final Project by Jason Meier | Documentation</title>
   <link rel="stylesheet" href="style.css" />
   <style>
     .doc-container {
@@ -15,16 +15,40 @@
       box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
       line-height: 1.65;
     }
+    .doc-links {
+      background-color: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 14px 18px;
+      margin-bottom: 24px;
+      font-size: 0.95rem;
+    }
+    .doc-links a {
+      color: #2563eb;
+      text-decoration: none;
+      font-weight: 500;
+    }
+    .doc-links a:hover {
+      text-decoration: underline;
+    }
     .doc-container h2 {
-      font-size: 1.25rem;
+      font-size: 1.35rem;
       color: #0f172a;
-      margin-top: 28px;
-      margin-bottom: 10px;
+      margin-top: 24px;
+      margin-bottom: 12px;
       padding-bottom: 6px;
-      border-bottom: 1px solid #e2e8f0;
+      border-bottom: 2px solid #e2e8f0;
     }
     .doc-container h3 {
-      font-size: 1.05rem;
+      font-size: 1.15rem;
+      color: #0f172a;
+      margin-top: 24px;
+      margin-bottom: 10px;
+      padding-bottom: 4px;
+      border-bottom: 1px solid #e2e8f0;
+    }
+    .doc-container h4 {
+      font-size: 1.02rem;
       color: #1e293b;
       margin-top: 18px;
       margin-bottom: 8px;
@@ -83,17 +107,24 @@
 </head>
 <body>
   <header>
-    <h1>Design Process:</h1>
+    <h1>N328 Final Project by Jason Meier</h1>
     <div id="controls">
       <a href="index.html" class="nav-btn">&larr; Back to Live Dashboard</a>
     </div>
   </header>
 
   <main class="doc-container">
-    <h2>10/29/26</h2>
+    <div class="doc-links">
+      <p style="margin-bottom: 4px;"><strong>Live Interactive Dashboard:</strong> <a href="https://jmeier56.github.io/Jason---MLB---2025---D3---dashboard/">https://jmeier56.github.io/Jason---MLB---2025---D3---dashboard/</a></p>
+      <p style="margin-bottom: 0;"><strong>Project Documentation Page:</strong> <a href="https://jmeier56.github.io/Jason---MLB---2025---D3---dashboard/documentation.html">https://jmeier56.github.io/Jason---MLB---2025---D3---dashboard/documentation.html</a></p>
+    </div>
+
+    <h2>Design Process:</h2>
+
+    <h3>10/29/26</h3>
     <p>After reviewing the assignment instructions and rubric, I decided I can build a strong final project around Major League Baseball and the 2025 season. Since I've already been working with MLB statistics in Tableau, I have a good understanding of the data and the relationships between different statistics. That gives me an advantage because I can spend more time learning D3 rather than trying to understand an entirely new dataset. One important difference will be that my final project is built using D3 and JavaScript rather than Tableau. I'll be creating an interactive website that allows someone to explore the statistics themselves. I will be keeping my project manageable while making sure it meets all the requirements for full credit.</p>
 
-    <h2>11/3/26</h2>
+    <h3>11/3/26</h3>
     <p><strong>Project Title:</strong> What Makes a Winning MLB Team? An Interactive Analysis of the 2025 Season</p>
     <p><strong>Main Research Question:</strong><br />
     What offensive and pitching statistics were most strongly associated with team success during the 2025 MLB season?</p>
@@ -105,8 +136,8 @@
       <li>Which teams performed better or worse than their statistics might suggest?</li>
     </ol>
 
-    <h2>11/5/26</h2>
-    <h3>Dataset</h3>
+    <h3>11/5/26</h3>
+    <h4>Dataset</h4>
     <p>I am using the 2025 MLB team statistics from the Lahman Baseball Database, which I previously used in Tableau. I will create a smaller CSV file containing just the 9 attributes I need for this project (dataset that has about 5-10 attributes).</p>
 
     <table class="doc-table">
@@ -156,14 +187,14 @@
       </tbody>
     </table>
 
-    <h3>Visualization Design:</h3>
+    <h4>Visualization Design:</h4>
     <p>Rather than creating several unrelated charts, I would like to build an interactive MLB statistics dashboard. The dashboard will have three main visualizations that are interactive.</p>
 
-    <h3>Hand Sketches</h3>
+    <h4>Hand Sketches</h4>
     <div class="sketch-box">
-      <img src="PNG1.png" alt="Hand sketch 1" />
-      <img src="PNG2.png" alt="Hand sketch 2" />
-      <img src="PNG3.png" alt="Hand sketch 3" />
+      <img src="PNG1.png" alt="Hand Sketch 1" />
+      <img src="PNG2.png" alt="Hand Sketch 2" />
+      <img src="PNG3.png" alt="Hand Sketch 3" />
     </div>
 
     <p><strong>1. Run Differential vs. Winning Percentage</strong></p>
@@ -176,62 +207,4 @@
     </ul>
     <p>Interactive feature: Users can select a team from a dropdown menu, highlighting that team's position. This chart would help answer whether teams that outscore their opponents by larger margins tend to win more games.</p>
 
-    <p><strong>2. Home Runs vs. Runs Scored</strong></p>
-    <ul>
-      <li>Chart type: Scatterplot</li>
-      <li>X-axis: Home runs</li>
-      <li>Y-axis: Runs scored</li>
-      <li>Each dot represents a team.</li>
-    </ul>
-    <p>Interactive feature: Hovering over a team displays its home runs, total runs scored, and winning percentage.<br />
-    This allows users to investigate whether hitting more home runs necessarily results in greater offensive production.</p>
-
-    <p><strong>3. Team ERA vs. Winning Percentage</strong></p>
-    <ul>
-      <li>Chart type: Scatterplot</li>
-      <li>X-axis: Team ERA</li>
-      <li>Y-axis: Winning percentage</li>
-      <li>Each dot represents a team.</li>
-    </ul>
-    <p>Interactive feature: Selecting a team highlights that team across all three visualizations. This would allow users to compare offensive and pitching performance.</p>
-
-    <p>Note: Since 9 of the 30 graded points are for design and interactivity, making it the largest individual category, I will try to make this one of the strongest parts of my project in order to maximize my points in this area. My goal is to have someone be able to select a team from a dropdown menu opening all three charts for that team, making it easy to see how their statistics compare with the rest of MLB.</p>
-
-    <p>Some additional considerations I will be looking into include:</p>
-    <ul>
-      <li>Tooltips displaying team statistics when you hover over a team dot</li>
-      <li>League filter displaying if the team is in the National or American league</li>
-      <li>Reset button returning all charts to their original appearance</li>
-    </ul>
-
-    <h2>11/10/26</h2>
-    <h3>Building the Project</h3>
-    <p>My plan is to divide the work into five stages:</p>
-
-    <p><strong>Stage 1: Prepare the data</strong><br />
-    I will take my MLB CSV file, select the relevant columns, check for missing values, and make sure the statistics are accurate.</p>
-
-    <p><strong>Stage 2: Create the first D3 chart</strong><br />
-    I will start with the run differential versus winning percentage.</p>
-    <ul>
-      <li>Load CSV data with JavaScript.</li>
-      <li>Convert data into numbers.</li>
-      <li>Create SVG elements.</li>
-      <li>Set up scales and axes.</li>
-      <li>Display individual teams as circles.</li>
-    </ul>
-    <p>The official D3 documentation provides examples of these techniques.</p>
-
-    <p><strong>Stage 3: Add interactivity</strong><br />
-    Once I have the first chart working I will add tooltips and team selection. Then I will create the other charts using a similar code.</p>
-
-    <p><strong>Stage 4: Create the documentation page</strong><br />
-    I will document my original design, explain why I chose each chart, and use screenshots to support the conclusions I discover.</p>
-
-    <p><strong>Stage 5: Record the video and publish the website</strong><br />
-    I will prepare a 2–4 minute demonstration showing how to interact with the dashboard and what the visualizations reveal.</p>
-
-    <p>My final website will have two public pages: the interactive dashboard and its documentation.</p>
-  </main>
-</body>
-</html>
+    <p><strong>2. Home Runs vs. Runs Scored</strong></p
