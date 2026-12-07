@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2025 MLB Team Performance | D3.js</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://d3js.org/d3.v7.min.js"></script>
+</head>
+<body>
+  <header>
+    <h1>2025 MLB Team Performance Dashboard</h1>
+    
+    <div id="legend">
+      <span class="legend-item"><span class="swatch al"></span> American League (AL)</span>
+      <span class="legend-item"><span class="swatch nl"></span> National League (NL)</span>
+      <span class="legend-item"><span class="swatch selected"></span> Selected Team</span>
+    </div>
+
+    <div id="controls">
+      <label for="league-filter">League:</label>
+      <select id="league-filter">
+        <option value="ALL">All Teams (30)</option>
+        <option value="AL">American League (AL)</option>
+        <option value="NL">National League (NL)</option>
+      </select>
+      <button id="reset-btn">Reset Selection</button>
+    </div>
+  </header>
+
+  <main id="dashboard">
+    <section class="chart-card" id="chart-run-diff"></section>
+    <section class="chart-card" id="chart-hr-runs"></section>
+    <section class="chart-card wide" id="chart-era"></section>
+  </main>
+
+  <div id="tooltip" class="tooltip"></div>
+  <script src="script.js"></script>
+</body>
+</html>
