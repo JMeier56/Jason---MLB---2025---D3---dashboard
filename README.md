@@ -1,7 +1,6 @@
 # N328 Final Project by Jason Meier
 
 **Live Interactive Dashboard:** https://jmeier56.github.io/Jason---MLB---2025---D3---dashboard/  
-**Project Documentation Page:** https://jmeier56.github.io/Jason---MLB---2025---D3---dashboard/documentation.html
 
 ---
 
