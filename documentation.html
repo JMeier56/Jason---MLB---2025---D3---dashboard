@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Project Documentation | 2025 MLB D3 Dashboard</title>
+  <title>Design Process | 2025 MLB D3 Dashboard</title>
   <link rel="stylesheet" href="style.css" />
   <style>
     .doc-container {
@@ -31,7 +31,7 @@
     }
     .doc-container p, .doc-container li {
       color: #334155;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
     }
     .doc-container ul, .doc-container ol {
       padding-left: 22px;
@@ -69,18 +69,21 @@
 </head>
 <body>
   <header>
-    <h1>Project Documentation &amp; Design Process</h1>
+    <h1>Design Process:</h1>
     <div id="controls">
       <a href="index.html" class="nav-btn">&larr; Back to Live Dashboard</a>
     </div>
   </header>
 
   <main class="doc-container">
-    <h2>Project Overview &amp; Research Questions</h2>
-    <h3>Main Research Question</h3>
-    <p>What offensive and pitching statistics were most strongly associated with team success during the 2025 MLB season?</p>
+    <h2>10/29/26</h2>
+    <p>After reviewing the assignment instructions and rubric, I decided I can build a strong final project around Major League Baseball and the 2025 season. Since I've already been working with MLB statistics in Tableau, I have a good understanding of the data and the relationships between different statistics. That gives me an advantage because I can spend more time learning D3 rather than trying to understand an entirely new dataset. One important difference will be that my final project is built using D3 and JavaScript rather than Tableau. I'll be creating an interactive website that allows someone to explore the statistics themselves. I will be keeping my project manageable while making sure it meets all the requirements for full credit.</p>
 
-    <h3>Supporting Questions</h3>
+    <h2>11/3/26</h2>
+    <p><strong>Project Title:</strong> What Makes a Winning MLB Team? An Interactive Analysis of the 2025 Season</p>
+    <p><strong>Main Research Question:</strong><br />
+    What offensive and pitching statistics were most strongly associated with team success during the 2025 MLB season?</p>
+    <p><strong>Supporting Questions</strong></p>
     <ol>
       <li>How does a team's run differential relate to its winning percentage?</li>
       <li>Do teams that hit more home runs tend to score more runs?</li>
@@ -88,80 +91,126 @@
       <li>Which teams performed better or worse than their statistics might suggest?</li>
     </ol>
 
-    <h2>Dataset &amp; Preparation</h2>
-    <p>This dashboard uses <strong>2025 Major League Baseball regular-season team statistics</strong> from the Sean Lahman Baseball Database (<code>Teams.csv</code>, covering 3,614 team-season records from 1871–2025). Using <code>Teams.csv</code> provides a single unified source covering all 30 MLB franchises (15 American League, 15 National League) across their 162-game schedules.</p>
+    <h2>11/5/26</h2>
+    <h3>Dataset</h3>
+    <p>I am using the 2025 MLB team statistics from the Lahman Baseball Database, which I previously used in Tableau. I will create a smaller CSV file containing just the 9 attributes I need for this project (dataset that has about 5-10 attributes).</p>
 
     <table class="doc-table">
       <thead>
         <tr>
           <th>Attribute</th>
-          <th>Field / Formula</th>
           <th>Description</th>
         </tr>
       </thead>
       <tbody>
         <tr>
-          <td><strong>Team &amp; League</strong></td>
-          <td><code>name</code> / <code>teamID</code> / <code>lgID</code></td>
-          <td>Franchise name, 3-letter code, and league (AL or NL)</td>
+          <td>Team</td>
+          <td>Team name</td>
         </tr>
         <tr>
-          <td><strong>Wins &amp; Losses</strong></td>
-          <td><code>W</code>, <code>L</code></td>
-          <td>Total regular-season wins and losses</td>
+          <td>Wins</td>
+          <td>Total wins</td>
         </tr>
         <tr>
-          <td><strong>Winning Percentage</strong></td>
-          <td><code>W / (W + L)</code></td>
-          <td>Proportion of games won</td>
+          <td>Losses</td>
+          <td>Total losses</td>
         </tr>
         <tr>
-          <td><strong>Runs Scored &amp; Allowed</strong></td>
-          <td><code>R</code>, <code>RA</code></td>
-          <td>Total runs scored and total runs allowed</td>
+          <td>Winning Percentage</td>
+          <td>Wins divided by games played</td>
         </tr>
         <tr>
-          <td><strong>Run Differential</strong></td>
-          <td><code>R - RA</code></td>
-          <td>Net margin of runs scored minus runs allowed</td>
+          <td>Runs Scored</td>
+          <td>Total runs scored</td>
         </tr>
         <tr>
-          <td><strong>Home Runs</strong></td>
-          <td><code>HR</code></td>
-          <td>Total team home runs</td>
+          <td>Runs Allowed</td>
+          <td>Total runs allowed</td>
         </tr>
         <tr>
-          <td><strong>ERA</strong></td>
-          <td><code>ERA</code></td>
-          <td>Team Earned Run Average</td>
+          <td>Run Differential</td>
+          <td>Runs scored minus runs allowed</td>
+        </tr>
+        <tr>
+          <td>Home Runs</td>
+          <td>Total home runs</td>
+        </tr>
+        <tr>
+          <td>ERA</td>
+          <td>Team earned run average</td>
         </tr>
       </tbody>
     </table>
 
-    <h2>Key Statistical Findings (2025 Season)</h2>
-    <ul>
-      <li><strong>Run Differential vs. Winning Percentage (r = +0.927):</strong> Run differential shows the strongest linear relationship with team success, confirming that the combined balance of scoring and run prevention drives regular-season wins far more reliably than any single batting metric.</li>
-      <li><strong>ERA vs. Winning Percentage (r = -0.775):</strong> Team pitching ERA displays a strong negative correlation with winning percentage—clubs that prevent runs win at significantly higher rates.</li>
-      <li><strong>Home Runs vs. Runs Scored (r = +0.716):</strong> Power hitting contributes strongly to overall run production, though teams still rely on on-base efficiency to convert power into runs.</li>
-      <li><strong>Home Runs vs. Winning Percentage (r = +0.393):</strong> Hitting home runs alone has only a weak-to-moderate direct correlation with winning games, reinforcing why a balanced run differential outperforms one-dimensional power.</li>
-    </ul>
-    <p><em>Note: Correlation demonstrates statistical association across the 2025 season rather than direct causation.</em></p>
+    <h3>Visualization Design:</h3>
+    <p>Rather than creating several unrelated charts, I would like to build an interactive MLB statistics dashboard. The dashboard will have three main visualizations that are interactive.</p>
 
-    <h2>Design Process &amp; Visualization Architecture</h2>
+    <p><strong>1. Run Differential vs. Winning Percentage</strong></p>
     <ul>
-      <li><strong>10/29/26 – Concept &amp; Tool Transition:</strong> Built on prior exploratory analysis of the 2025 MLB season in Tableau, transitioning to a custom interactive web application built with D3.js (v7), HTML, CSS, and JavaScript.</li>
-      <li><strong>11/03/26 – Research Framing:</strong> Defined the central question (<em>What Makes a Winning MLB Team?</em>) and four supporting analytical questions.</li>
-      <li><strong>11/05/26 – Dataset Scoping:</strong> Narrowed the multi-decade Lahman <code>Teams.csv</code> schema down to the core 2025 team performance attributes needed for clean browser parsing.</li>
-      <li><strong>11/10/26 – Design Refinement (2 Scatterplots + 1 Ranked Bar Chart):</strong> Redesigned the third view (Team ERA) as a 30-team ranked bar chart sorted from lowest to highest ERA to introduce visual encoding variety and anchor rankings against a league-average ERA benchmark.</li>
+      <li>Chart type: Scatterplot</li>
+      <li>X-axis: Run differential</li>
+      <li>Y-axis: Winning percentage</li>
+      <li>Each dot represents one MLB team.</li>
+      <li>Hovering over a dot displays the team's name and statistics.</li>
+    </ul>
+    <p>Interactive feature: Users can select a team from a dropdown menu, highlighting that team's position. This chart would help answer whether teams that outscore their opponents by larger margins tend to win more games.</p>
+
+    <p><strong>2. Home Runs vs. Runs Scored</strong></p>
+    <ul>
+      <li>Chart type: Scatterplot</li>
+      <li>X-axis: Home runs</li>
+      <li>Y-axis: Runs scored</li>
+      <li>Each dot represents a team.</li>
+    </ul>
+    <p>Interactive feature: Hovering over a team displays its home runs, total runs scored, and winning percentage.<br />
+    This allows users to investigate whether hitting more home runs necessarily results in greater offensive production.</p>
+
+    <p><strong>3. Team ERA vs. Winning Percentage</strong></p>
+    <ul>
+      <li>Chart type: Scatterplot</li>
+      <li>X-axis: Team ERA</li>
+      <li>Y-axis: Winning percentage</li>
+      <li>Each dot represents a team.</li>
+    </ul>
+    <p>Interactive feature: Selecting a team highlights that team across all three visualizations. This would allow users to compare offensive and pitching performance.</p>
+
+    <p>Note: Since 9 of the 30 graded points are for design and interactivity, making it the largest individual category, I will try to make this one of the strongest parts of my project in order to maximize my points in this area. My goal is to have someone be able to select a team from a dropdown menu opening all three charts for that team, making it easy to see how their statistics compare with the rest of MLB.</p>
+
+    <p>Some additional considerations I will be looking into include:</p>
+    <ul>
+      <li>Tooltips displaying team statistics when you hover over a team dot</li>
+      <li>League filter displaying if the team is in the National or American league</li>
+      <li>Reset button returning all charts to their original appearance</li>
     </ul>
 
-    <h3>Visual Encodings &amp; Interactive Features</h3>
+    <h2>11/10/26</h2>
+    <h3>Building the Project</h3>
+    <p>My plan is to divide the work into five stages:</p>
+
+    <p><strong>Stage 1: Prepare the data</strong><br />
+    I will take my MLB CSV file, select the relevant columns, check for missing values, and make sure the statistics are accurate.</p>
+
+    <p><strong>Stage 2: Create the first D3 chart</strong><br />
+    I will start with the run differential versus winning percentage.</p>
     <ul>
-      <li><strong>Run Differential vs. Winning Percentage (Scatterplot):</strong> Maps Run Differential against Winning Percentage with <code>.500</code> and <code>0</code> reference lines plus a dynamic OLS linear regression trendline (R&sup2;).</li>
-      <li><strong>Home Runs vs. Runs Scored (Scatterplot):</strong> Maps Home Runs against Runs Scored with a fitted regression trendline to evaluate offensive production.</li>
-      <li><strong>Team ERA Ranking (Sorted Bar Chart):</strong> Orders all 30 teams from lowest to highest ERA with direct bar value labels and a dashed league-average ERA reference line.</li>
-      <li><strong>Coordinated Interactivity:</strong> Includes an AL/NL league filter (which recalculates trendlines and league-average benchmarks dynamically), click-to-highlight gold selection across all three charts, hover tooltips, and a reset button.</li>
+      <li>Load CSV data with JavaScript.</li>
+      <li>Convert data into numbers.</li>
+      <li>Create SVG elements.</li>
+      <li>Set up scales and axes.</li>
+      <li>Display individual teams as circles.</li>
     </ul>
+    <p>The official D3 documentation provides examples of these techniques.</p>
+
+    <p><strong>Stage 3: Add interactivity</strong><br />
+    Once I have the first chart working I will add tooltips and team selection. Then I will create the other charts using a similar code.</p>
+
+    <p><strong>Stage 4: Create the documentation page</strong><br />
+    I will document my original design, explain why I chose each chart, and use screenshots to support the conclusions I discover.</p>
+
+    <p><strong>Stage 5: Record the video and publish the website</strong><br />
+    I will prepare a 2–4 minute demonstration showing how to interact with the dashboard and what the visualizations reveal.</p>
+
+    <p>My final website will have two public pages: the interactive dashboard and its documentation.</p>
   </main>
 </body>
 </html>
