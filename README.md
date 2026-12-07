@@ -34,6 +34,13 @@ I am using the 2025 MLB team statistics from the Lahman Baseball Database, which
 ### Visualization Design:
 Rather than creating several unrelated charts, I would like to build an interactive MLB statistics dashboard. The dashboard will have three main visualizations that are interactive.
 
+### Hand Sketches
+![Hand Sketch 1](PNG1.png)
+
+![Hand Sketch 2](PNG2.png)
+
+![Hand Sketch 3](PNG3.png)
+
 1. **Run Differential vs. Winning Percentage**
    * Chart type: Scatterplot
    * X-axis: Run differential
