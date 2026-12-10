@@ -3,386 +3,266 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Documentation — N328 Final Project by Jason Meier</title>
+  <title>N328 Final Project by Jason Meier | Documentation</title>
+  <link rel="stylesheet" href="style.css" />
   <style>
-    :root {
-      --bg: #0f172a;
-      --card: #1e293b;
-      --border: #334155;
-      --text: #f1f5f9;
-      --muted: #94a3b8;
-      --accent: #38bdf8;
-      --gold: #facc15;
-    }
-
-    * {
-      box-sizing: border-box;
-    }
-
-    body {
-      margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background-color: var(--bg);
-      color: var(--text);
+    .doc-container {
+      max-width: 920px;
+      margin: 0 auto;
+      background: #ffffff;
+      padding: 32px 40px;
+      border-radius: 10px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
       line-height: 1.65;
     }
-
-    header {
-      background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
-      border-bottom: 1px solid var(--border);
-      padding: 2.5rem 1.5rem;
-      text-align: center;
-    }
-
-    header h1 {
-      margin: 0 0 0.5rem;
-      font-size: 2rem;
-      color: var(--text);
-    }
-
-    header p {
-      margin: 0 0 1.25rem;
-      color: var(--muted);
-      font-size: 1.05rem;
-    }
-
-    .nav-links {
-      display: flex;
-      justify-content: center;
-      gap: 1rem;
-      flex-wrap: wrap;
-    }
-
-    .nav-links a {
-      display: inline-block;
-      padding: 0.55rem 1.1rem;
-      border-radius: 6px;
-      text-decoration: none;
-      font-weight: 600;
+    .doc-links {
+      background-color: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 14px 18px;
+      margin-bottom: 24px;
       font-size: 0.95rem;
-      transition: background 0.2s ease, transform 0.1s ease;
     }
-
-    .btn-primary {
-      background-color: var(--accent);
-      color: #0f172a;
+    .doc-links a {
+      color: #2563eb;
+      text-decoration: none;
+      font-weight: 500;
     }
-
-    .btn-primary:hover {
-      background-color: #7dd3fc;
+    .doc-links a:hover {
+      text-decoration: underline;
     }
-
-    .btn-secondary {
-      background-color: var(--card);
-      color: var(--text);
-      border: 1px solid var(--border);
-    }
-
-    .btn-secondary:hover {
-      border-color: var(--accent);
-    }
-
-    main {
-      max-width: 960px;
-      margin: 2rem auto;
-      padding: 0 1.5rem 4rem;
-    }
-
-    section {
-      background-color: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 1.75rem;
-      margin-bottom: 1.75rem;
-    }
-
-    h2 {
-      margin-top: 0;
-      color: var(--accent);
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 0.5rem;
+    .doc-container h2 {
       font-size: 1.35rem;
+      color: #0f172a;
+      margin-top: 24px;
+      margin-bottom: 12px;
+      padding-bottom: 6px;
+      border-bottom: 2px solid #e2e8f0;
     }
-
-    h3 {
-      color: var(--gold);
-      margin-top: 1.25rem;
-      margin-bottom: 0.4rem;
-      font-size: 1.05rem;
+    .doc-container h3 {
+      font-size: 1.15rem;
+      color: #0f172a;
+      margin-top: 24px;
+      margin-bottom: 10px;
+      padding-bottom: 4px;
+      border-bottom: 1px solid #e2e8f0;
     }
-
-    .date-badge {
-      display: inline-block;
-      background-color: rgba(56, 189, 248, 0.15);
-      color: var(--accent);
-      border: 1px solid rgba(56, 189, 248, 0.35);
-      font-size: 0.8rem;
-      font-weight: 700;
-      padding: 0.15rem 0.55rem;
-      border-radius: 4px;
-      margin-right: 0.5rem;
+    .doc-container h4 {
+      font-size: 1.02rem;
+      color: #1e293b;
+      margin-top: 18px;
+      margin-bottom: 8px;
     }
-
-    ul, ol {
-      padding-left: 1.35rem;
+    .doc-container p, .doc-container li {
+      color: #334155;
+      margin-bottom: 8px;
     }
-
-    li {
-      margin-bottom: 0.45rem;
+    .doc-container ul, .doc-container ol {
+      padding-left: 22px;
+      margin-bottom: 14px;
     }
-
-    table {
+    .doc-table {
       width: 100%;
       border-collapse: collapse;
-      margin-top: 1rem;
-      font-size: 0.95rem;
+      margin: 16px 0;
+      font-size: 0.92rem;
     }
-
-    th, td {
+    .doc-table th, .doc-table td {
       text-align: left;
-      padding: 0.7rem 0.85rem;
-      border: 1px solid var(--border);
+      padding: 10px 12px;
+      border: 1px solid #e2e8f0;
     }
-
-    th {
-      background-color: rgba(15, 23, 42, 0.7);
-      color: var(--accent);
+    .doc-table th {
+      background-color: #f8fafc;
+      color: #0f172a;
     }
-
-    tr:nth-child(even) td {
-      background-color: rgba(15, 23, 42, 0.3);
-    }
-
-    .sketch-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 1.25rem;
-      margin-top: 1rem;
-    }
-
-    figure {
-      margin: 0;
-      background-color: #0f172a;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 0.75rem;
+    .sketch-box {
+      margin: 16px 0 24px 0;
       text-align: center;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
     }
-
-    figure img {
+    .sketch-box img {
       max-width: 100%;
       height: auto;
-      border-radius: 4px;
-      display: block;
-      margin: 0 auto 0.6rem;
-    }
-
-    figcaption {
-      font-size: 0.88rem;
-      color: var(--muted);
-    }
-
-    .video-wrapper {
-      position: relative;
-      padding-bottom: 56.25%;
-      height: 0;
-      overflow: hidden;
+      border: 1px solid #e2e8f0;
       border-radius: 8px;
-      border: 1px solid var(--border);
-      background-color: #0f172a;
-      margin-top: 1rem;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
     }
-
-    .video-wrapper iframe {
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      border: 0;
-    }
-
-    footer {
-      text-align: center;
-      color: var(--muted);
+    .nav-btn {
+      display: inline-block;
+      padding: 8px 14px;
+      background-color: #2563eb;
+      color: #ffffff;
+      text-decoration: none;
+      border-radius: 6px;
       font-size: 0.9rem;
-      padding-bottom: 2rem;
+      font-weight: 500;
+    }
+    .nav-btn:hover {
+      background-color: #1d4ed8;
     }
   </style>
 </head>
 <body>
   <header>
     <h1>N328 Final Project by Jason Meier</h1>
-    <p>What Makes a Winning MLB Team? An Interactive Analysis of the 2025 Season</p>
-    <div class="nav-links">
-      <a class="btn-primary" href="https://jmeier56.github.io/Jason---MLB---2025---D3---dashboard/">Open Live Dashboard</a>
-      <a class="btn-secondary" href="https://github.com/jmeier56/Jason---MLB---2025---D3---dashboard" target="_blank" rel="noopener">View GitHub Repository</a>
+    <div id="controls">
+      <a href="index.html" class="nav-btn">&larr; Back to Live Dashboard</a>
     </div>
   </header>
 
-  <main>
-    <!-- 10/29/26 -->
-    <section>
-      <h2><span class="date-badge">10/29/26</span> Project Overview &amp; Research Questions</h2>
-      <p>
-        For my N328 Final Project, I am building an interactive D3.js web dashboard analyzing 2025 Major League Baseball (MLB) team statistics using the Lahman Baseball Database (<code>Teams.csv</code>). Building on my earlier exploratory analysis in Tableau, this project investigates how run scoring, run prevention, and power hitting relate to overall team success across all 30 MLB franchises during the 2025 season.
-      </p>
-      <h3>Core Research Questions</h3>
-      <ul>
-        <li>How strongly does a team's <strong>Run Differential</strong> correlate with its <strong>Winning Percentage</strong>?</li>
-        <li>How closely do <strong>Home Runs</strong> drive total <strong>Runs Scored</strong> across the league?</li>
-        <li>How do teams compare in pitching efficiency when ranked by <strong>Team ERA</strong>, and how does pitching performance align with winning teams?</li>
-        <li>Are there notable differences between the <strong>American League (AL)</strong> and <strong>National League (NL)</strong> across these metrics?</li>
-      </ul>
-    </section>
+  <main class="doc-container">
+    <div class="doc-links">
+      <p style="margin-bottom: 4px;"><strong>Live Interactive Dashboard:</strong> <a href="https://jmeier56.github.io/Jason---MLB---2025---D3---dashboard/">https://jmeier56.github.io/Jason---MLB---2025---D3---dashboard/</a></p>
+      <p style="margin-bottom: 0;"><strong>Project Documentation Page:</strong> <a href="https://jmeier56.github.io/Jason---MLB---2025---D3---dashboard/documentation.html">https://jmeier56.github.io/Jason---MLB---2025---D3---dashboard/documentation.html</a></p>
+    </div>
 
-    <!-- 11/3/26 -->
-    <section>
-      <h2><span class="date-badge">11/3/26</span> Dataset &amp; Selected Attributes</h2>
-      <p>
-        The dataset is filtered to <code>yearID === "2025"</code> from the Lahman <code>Teams.csv</code> file (30 total team records). Nine key attributes were selected for analysis, calculation, and interactive filtering:
-      </p>
-      <table>
-        <thead>
-          <tr>
-            <th>Attribute</th>
-            <th>Column / Formula</th>
-            <th>Type</th>
-            <th>Role in Visualization</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td><strong>Team Name</strong></td>
-            <td><code>name</code></td>
-            <td>Categorical</td>
-            <td>Tooltip identification and team selection</td>
-          </tr>
-          <tr>
-            <td><strong>Team ID</strong></td>
-            <td><code>teamID</code></td>
-            <td>Categorical</td>
-            <td>Cross-chart linking, bar chart labels, and gold highlighting</td>
-          </tr>
-          <tr>
-            <td><strong>League</strong></td>
-            <td><code>lgID</code> (AL / NL)</td>
-            <td>Categorical</td>
-            <td>Color encoding and interactive league filter buttons</td>
-          </tr>
-          <tr>
-            <td><strong>Wins</strong></td>
-            <td><code>W</code></td>
-            <td>Quantitative</td>
-            <td>Used to compute Winning Percentage and shown in tooltips</td>
-          </tr>
-          <tr>
-            <td><strong>Losses</strong></td>
-            <td><code>L</code></td>
-            <td>Quantitative</td>
-            <td>Used to compute Winning Percentage and shown in tooltips</td>
-          </tr>
-          <tr>
-            <td><strong>Winning Percentage</strong></td>
-            <td><code>W / (W + L)</code></td>
-            <td>Quantitative (Derived)</td>
-            <td>Y-axis on Scatterplot 1 (Run Differential vs. Winning %)</td>
-          </tr>
-          <tr>
-            <td><strong>Runs Scored</strong></td>
-            <td><code>R</code></td>
-            <td>Quantitative</td>
-            <td>Y-axis on Scatterplot 2 and component of Run Differential</td>
-          </tr>
-          <tr>
-            <td><strong>Runs Allowed</strong></td>
-            <td><code>RA</code></td>
-            <td>Quantitative</td>
-            <td>Subtracted from Runs Scored to compute Run Differential</td>
-          </tr>
-          <tr>
-            <td><strong>Run Differential</strong></td>
-            <td><code>R - RA</code></td>
-            <td>Quantitative (Derived)</td>
-            <td>X-axis on Scatterplot 1</td>
-          </tr>
-          <tr>
-            <td><strong>Home Runs</strong></td>
-            <td><code>HR</code></td>
-            <td>Quantitative</td>
-            <td>X-axis on Scatterplot 2 (Home Runs vs. Runs Scored)</td>
-          </tr>
-          <tr>
-            <td><strong>Team ERA</strong></td>
-            <td><code>ERA</code></td>
-            <td>Quantitative</td>
-            <td>Sorted horizontal bar chart comparing pitching efficiency across all 30 teams</td>
-          </tr>
-        </tbody>
-      </table>
-    </section>
+    <h2>Design Process:</h2>
 
-    <!-- 11/5/26 -->
-    <section>
-      <h2><span class="date-badge">11/5/26</span> Visualization Design &amp; Hand-Drawn Sketches</h2>
-      <p>
-        To prevent visual clutter and make multi-metric comparisons intuitive for users unfamiliar with baseball analytics, the dashboard separates the analysis into three coordinated views rather than overlapping variables onto a single chart:
-      </p>
-      <ul>
-        <li><strong>Chart 1 — Run Differential vs. Winning Percentage (Scatterplot):</strong> Includes an Ordinary Least Squares (OLS) regression trendline and $R^2$ readout to highlight how strongly outscoring opponents predicts winning.</li>
-        <li><strong>Chart 2 — Home Runs vs. Runs Scored (Scatterplot):</strong> Includes an OLS trendline and $R^2$ value illustrating the impact of home run power on total offense.</li>
-        <li><strong>Chart 3 — Team ERA Comparison (Sorted Bar Chart):</strong> Replaces a third scatterplot with a clean ranked bar chart of all 30 teams' Earned Run Averages so pitching performance is easy to scan and compare.</li>
-        <li><strong>Interactive Controls:</strong> League filter buttons (All Teams, American League, National League), a Reset Selection button, hover tooltips with full team stats, and synchronized gold highlighting across all three charts when hovering or clicking a team.</li>
-      </ul>
+    <h3>10/29/26</h3>
+    <p>After reviewing the assignment instructions and rubric, I decided I can build a strong final project around Major League Baseball and the 2025 season. Since I've already been working with MLB statistics in Tableau, I have a good understanding of the data and the relationships between different statistics. That gives me an advantage because I can spend more time learning D3 rather than trying to understand an entirely new dataset. One important difference will be that my final project is built using D3 and JavaScript rather than Tableau. I'll be creating an interactive website that allows someone to explore the statistics themselves. I will be keeping my project manageable while making sure it meets all the requirements for full credit.</p>
 
-      <div class="sketch-grid">
-        <figure>
-          <img src="png1.png" alt="Initial layout sketch showing dashboard header, filters, and three chart panels" />
-          <figcaption><strong>Sketch 1 (png1):</strong> Overall dashboard wireframe and filter layout.</figcaption>
-        </figure>
-        <figure>
-          <img src="png2.png" alt="Scatterplot sketch with trendline, tooltips, and AL/NL color coding" />
-          <figcaption><strong>Sketch 2 (png2):</strong> Scatterplot design with OLS trendline and tooltip callouts.</figcaption>
-        </figure>
-        <figure>
-          <img src="png3.png" alt="Sorted Team ERA bar chart and cross-chart gold highlighting sketch" />
-          <figcaption><strong>Sketch 3 (png3):</strong> Sorted Team ERA bar chart and cross-chart team highlighting.</figcaption>
-        </figure>
-      </div>
-    </section>
+    <h3>11/3/26</h3>
+    <p><strong>Project Title:</strong> What Makes a Winning MLB Team? An Interactive Analysis of the 2025 Season</p>
+    <p><strong>Main Research Question:</strong><br />
+    What offensive and pitching statistics were most strongly associated with team success during the 2025 MLB season?</p>
+    <p><strong>Supporting Questions</strong></p>
+    <ol>
+      <li>How does a team's run differential relate to its winning percentage?</li>
+      <li>Do teams that hit more home runs tend to score more runs?</li>
+      <li>How does a team's pitching ERA relate to its winning percentage?</li>
+      <li>Which teams performed better or worse than their statistics might suggest?</li>
+    </ol>
 
-    <!-- 11/10/26 -->
-    <section>
-      <h2><span class="date-badge">11/10/26</span> Five-Stage Development Plan</h2>
-      <ol>
-        <li><strong>Stage 1 — Data Preparation &amp; Tableau Prototyping:</strong> Cleaned and verified the 2025 Lahman <code>Teams.csv</code> records in Tableau to validate correlations, outliers, and derived metrics before writing web code.</li>
-        <li><strong>Stage 2 — HTML/CSS Structure &amp; Responsive Grid:</strong> Built <code>index.html</code> and <code>style.css</code> in Visual Studio Code using Live Server to establish a clean dark-mode layout, legend, and control bar.</li>
-        <li><strong>Stage 3 — D3.js v7 Data Loading &amp; Chart Rendering:</strong> Implemented <code>d3.csv()</code> parsing in <code>script.js</code>, dynamically generating the two scatterplots, OLS regression lines, $R^2$ statistics, and sorted Team ERA bar chart.</li>
-        <li><strong>Stage 4 — Interactivity &amp; Linked Highlighting:</strong> Added AL/NL league filtering, hover tooltips, click-to-lock gold cross-chart team highlighting, and a reset button.</li>
-        <li><strong>Stage 5 — Documentation, Video Walkthrough &amp; GitHub Pages Deployment:</strong> Created <code>README.md</code> and <code>documentation.html</code>, recorded a 2–4 minute walkthrough video, and deployed the live dashboard via GitHub Pages.</li>
-      </ol>
-    </section>
+    <h3>11/5/26</h3>
+    <h4>Dataset</h4>
+    <p>I am using the 2025 MLB team statistics from the Lahman Baseball Database, which I previously used in Tableau. I will create a smaller CSV file containing just the 9 attributes I need for this project (dataset that has about 5-10 attributes).</p>
 
-    <!-- Demo Video -->
-    <section>
-      <h2>Demonstration Video (2–4 Minutes)</h2>
-      <p>
-        Watch the walkthrough below for a tour of the dashboard's design choices, interactive league filters, cross-chart team highlighting, and key findings from the 2025 MLB season.
-      </p>
-      <div class="video-wrapper">
-        <!-- Replace VIDEO_ID below with your actual YouTube video ID -->
-        <iframe
-          src="https://www.youtube.com/embed/VIDEO_ID"
-          title="N328 Final Project Demonstration Video — Jason Meier"
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-          allowfullscreen>
-        </iframe>
-      </div>
-    </section>
+    <table class="doc-table">
+      <thead>
+        <tr>
+          <th>Attribute</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Team</td>
+          <td>Team name</td>
+        </tr>
+        <tr>
+          <td>Wins</td>
+          <td>Total wins</td>
+        </tr>
+        <tr>
+          <td>Losses</td>
+          <td>Total losses</td>
+        </tr>
+        <tr>
+          <td>Winning Percentage</td>
+          <td>Wins divided by games played</td>
+        </tr>
+        <tr>
+          <td>Runs Scored</td>
+          <td>Total runs scored</td>
+        </tr>
+        <tr>
+          <td>Runs Allowed</td>
+          <td>Total runs allowed</td>
+        </tr>
+        <tr>
+          <td>Run Differential</td>
+          <td>Runs scored minus runs allowed</td>
+        </tr>
+        <tr>
+          <td>Home Runs</td>
+          <td>Total home runs</td>
+        </tr>
+        <tr>
+          <td>ERA</td>
+          <td>Team earned run average</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h4>Visualization Design:</h4>
+    <p>Rather than creating several unrelated charts, I would like to build an interactive MLB statistics dashboard. The dashboard will have three main visualizations that are interactive.</p>
+
+    <h4>Hand Sketches</h4>
+    <div class="sketch-box">
+      <img src="PNG1.png" alt="Hand Sketch 1" />
+      <img src="PNG2.png" alt="Hand Sketch 2" />
+      <img src="PNG3.png" alt="Hand Sketch 3" />
+    </div>
+
+    <p><strong>1. Run Differential vs. Winning Percentage</strong></p>
+    <ul>
+      <li>Chart type: Scatterplot</li>
+      <li>X-axis: Run differential</li>
+      <li>Y-axis: Winning percentage</li>
+      <li>Each dot represents one MLB team.</li>
+      <li>Hovering over a dot displays the team's name and statistics.</li>
+    </ul>
+    <p>Interactive feature: Users can select a team from a dropdown menu, highlighting that team's position. This chart would help answer whether teams that outscore their opponents by larger margins tend to win more games.</p>
+
+    <p><strong>2. Home Runs vs. Runs Scored</strong></p>
+    <ul>
+      <li>Chart type: Scatterplot</li>
+      <li>X-axis: Home runs</li>
+      <li>Y-axis: Runs scored</li>
+      <li>Each dot represents a team.</li>
+    </ul>
+    <p>Interactive feature: Hovering over a team displays its home runs, total runs scored, and winning percentage.<br />
+    This allows users to investigate whether hitting more home runs necessarily results in greater offensive production.</p>
+
+    <p><strong>3. Team ERA vs. Winning Percentage</strong></p>
+    <ul>
+      <li>Chart type: Scatterplot</li>
+      <li>X-axis: Team ERA</li>
+      <li>Y-axis: Winning percentage</li>
+      <li>Each dot represents a team.</li>
+    </ul>
+    <p>Interactive feature: Selecting a team highlights that team across all three visualizations. This would allow users to compare offensive and pitching performance.</p>
+
+    <p>Note: Since 9 of the 30 graded points are for design and interactivity, making it the largest individual category, I will try to make this one of the strongest parts of my project in order to maximize my points in this area. My goal is to have someone be able to select a team from a dropdown menu opening all three charts for that team, making it easy to see how their statistics compare with the rest of MLB.</p>
+
+    <p>Some additional considerations I will be looking into include:</p>
+    <ul>
+      <li>Tooltips displaying team statistics when you hover over a team dot</li>
+      <li>League filter displaying if the team is in the National or American league</li>
+      <li>Reset button returning all charts to their original appearance</li>
+    </ul>
+
+    <h3>11/10/26</h3>
+    <h4>Building the Project</h4>
+    <p>My plan is to divide the work into five stages:</p>
+
+    <p><strong>Stage 1: Prepare the data</strong><br />
+    I will take my MLB CSV file, select the relevant columns, check for missing values, and make sure the statistics are accurate.</p>
+
+    <p><strong>Stage 2: Create the first D3 chart</strong><br />
+    I will start with the run differential versus winning percentage.</p>
+    <ul>
+      <li>Load CSV data with JavaScript.</li>
+      <li>Convert data into numbers.</li>
+      <li>Create SVG elements.</li>
+      <li>Set up scales and axes.</li>
+      <li>Display individual teams as circles.</li>
+    </ul>
+    <p>The official D3 documentation provides examples of these techniques.</p>
+
+    <p><strong>Stage 3: Add interactivity</strong><br />
+    Once I have the first chart working I will add tooltips and team selection. Then I will create the other charts using a similar code.</p>
+
+    <p><strong>Stage 4: Create the documentation page</strong><br />
+    I will document my original design, explain why I chose each chart, and use screenshots to support the conclusions I discover.</p>
+
+    <p><strong>Stage 5: Record the video and publish the website</strong><br />
+    I will prepare a 2–4 minute demonstration showing how to interact with the dashboard and what the visualizations reveal.</p>
+
+    <p>My final website will have two public pages: the interactive dashboard and its documentation.</p>
   </main>
-
-  <footer>
-    N328 Final Project &bull; Jason Meier &bull; Data Source: Lahman Baseball Database (2025 Season)
-  </footer>
 </body>
 </html>
