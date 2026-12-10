@@ -103,7 +103,7 @@ I will document my original design, explain why I chose each chart, and use scre
 **Stage 5: Record the video and publish the website**
 I will prepare a 2–4 minute demonstration showing how to interact with the dashboard and what the visualizations reveal.
 ### Project Demonstration Video
-[![Watch the N328 Final Project Demo Video](https://img.youtube.com/vi/hTyOoERTg0c/maxresdefault.jpg)](https://www.youtube.com/watch?v=hTyOoERTg0c)
+[![Watch the N328 Final Project Demo Video](https://img.youtube.com/vi/Bzt7NAU0wB4/maxresdefault.jpg)](https://www.youtube.com/watch?v=Bzt7NAU0wB4)
 
 *Click the preview image above to watch the 2–4 minute walkthrough on YouTube.*
 
